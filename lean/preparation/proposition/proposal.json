@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The index starts at $n=1$, so $2n-1$ is the $n$th positive odd integer.",
+      "id": "positive-index-and-odd-offset",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n → murthyA087371LeastExponent n < M",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $n$, let $a(n)$ be the least positive integer $k$ for which $10^k+2n-1$ is prime and strictly greater than $10$.",
+      "id": "decimal-candidate-and-prime-threshold",
+      "lean_fragment": "Nat.Prime (10 ^ k + 2 * n - 1) ∧\n      10 < 10 ^ k + 2 * n - 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $a(n)$ be the least positive integer $k$ for which $10^k+2n-1$ is prime and strictly greater than $10$.",
+      "id": "least-positive-success",
+      "lean_fragment": "exact if h : ∃ k : ℕ, 1 ≤ k ∧ Nat.Prime (10 ^ k + 2 * n - 1) ∧\n      10 < 10 ^ k + 2 * n - 1 then Nat.find h else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If no such $k$ exists, set $a(n)=0$.",
+      "id": "empty-search-value",
+      "lean_fragment": "then Nat.find h else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At $k=0$, the candidate is $2n$, which cannot be prime and greater than $10$.",
+      "id": "zero-exponent-boundary",
+      "lean_fragment": "1 ≤ k ∧ Nat.Prime (10 ^ k + 2 * n - 1) ∧\n      10 < 10 ^ k + 2 * n - 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Murthy conjectured that there is a single $M\\in\\mathbb{N}$ such that $a(n)<M$ for every $n\\ge 1$.",
+      "id": "single-strict-uniform-bound",
+      "lean_fragment": "∃ M : ℕ, ∀ n : ℕ, 1 ≤ n → murthyA087371LeastExponent n < M",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-37ef8692a867dd4239e8c39ebcef60d1c5a51707",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target formalizes the least qualifying exponent, its zero fallback, and the single strict bound for every positive index. The existing pinned Trureturing declaration refutes the same target.",
+      "credit": "Amarnath Murthy is credited for OEIS A087371, with entry author date 9 September 2003. The separately cited Trureturing theorem supplies the complete formal refutation.",
+      "motivation": "A uniform bound would constrain the first qualifying decimal exponent across all positive odd offsets. The displayed finite values do not decide the conjecture.",
+      "statement": "For each positive integer $n$, let $a(n)$ be the least positive integer $k$ for which $10^k+2n-1$ is prime and strictly greater than $10$. If no such $k$ exists, set $a(n)=0$. \n\nMurthy conjectured that there is a single $M\\in\\mathbb{N}$ such that $a(n)<M$ for every $n\\ge 1$.",
+      "title": "Murthy’s boundedness conjecture for the least prime-producing exponent in OEIS A087371"
+    },
+    "zh": {
+      "contribution": "Lean 目标刻画最小合格指数、无解取零，以及对每个正下标成立的同一个严格上界。Trureturing 的固定版本声明完整否证这一目标。",
+      "credit": "OEIS A087371 的署名为 Amarnath Murthy，条目署名日期为 2003 年 9 月 9 日。完整形式化否证归于单独引用的 Trureturing 定理。",
+      "motivation": "猜想要求同一个上界覆盖所有正奇数偏移量的最小合格指数。条目列出的有限数值不足以决定该猜想。",
+      "statement": "对每个正整数 $n$，令 $a(n)$ 为使 $10^k+2n-1$ 成为严格大于 $10$ 的素数的最小正整数 $k$。如果不存在这样的 $k$，则令 $a(n)=0$。\n\nMurthy 猜想，存在同一个 $M\\in\\mathbb{N}$，使得对所有 $n\\ge 1$ 都有 $a(n)<M$。",
+      "title": "Murthy 关于 OEIS A087371 首次产生素数的指数有界性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-153443-8E74-Murthy-A087371-Prime-Producing-Exponent-Boundedness",
+  "review_scope": {
+    "boundary_cases": "The index n = 1 is included. The k = 0 candidate is 2n and cannot be prime above ten. An empty search produces value zero and stays in the scope of the bound.",
+    "correspondence": {
+      "conclusion": "One natural M satisfies a(n) < M at every positive index. The source states this as a conjecture.",
+      "correspondence": "The Lean guard requires 1 ≤ k, primality and the strict threshold. Nat.find selects the least witness, else 0 gives the specified fallback, and the quantifier order and strict inequality match COMMENTS.",
+      "definitions": "For n ≥ 1, a(n) is the least positive natural k with 10^k + 2n − 1 prime and strictly greater than 10, and is 0 if none exists.",
+      "hypotheses": "The index satisfies n ≥ 1. Positivity of k, primality and the threshold are conditions of the search predicate. The conjecture has no global solvability premise.",
+      "reviewer": "site-review-d8lou0r8VD0YoalMKEQq7-ryVeYIUU1OTKo6MVytfTo",
+      "scope": "The target covers the whole A087371 bound. The first-occurrence description is auxiliary. A087372 is a separate conjecture with its own sequence and Lean4Human entry.",
+      "source_statement": "OEIS A087371 revision 7, COMMENTS (%C), second line: “Conjecture: There exists a finite M such that a(n) < M for all n.” NAME (%N) and OFFSET (%O) supply the sequence and index domain."
+    },
+    "dependencies": "The target uses Mathlib’s Nat.Prime and Nat.find. Its proposition has no premise about prime gaps. The later Trureturing theorem that refutes it uses a prime-gap theorem inside its proof.",
+    "domains": "The index, exponent and proposed bound are natural numbers. The source domain is the positive indices, where natural subtraction of one in 10^k + 2n − 1 is exact.",
+    "nonvacuity": "The index and exponent ranges are unbounded. The source example a(10) = 1 gives a qualifying instance, and the table includes the zero fallback.",
+    "preparer": "site-publication-37ef8692a867dd4239e8c39ebcef60d1c5a51707",
+    "reviewer": "site-review-d8lou0r8VD0YoalMKEQq7-ryVeYIUU1OTKo6MVytfTo",
+    "source_sha256": "b1b1bc465dffcbca672eb1afb9141ed27d9cc6e01fa8a9556fb4631f59a89682",
+    "target_digest": "1c05addea7d2c43162af7985eb45fcdd0098b1708ec7bcd4e5f2a9c0b40b10e6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Amarnath Murthy"
+    ],
+    "locator": "OEIS A087371, revision 7, COMMENTS (%C), “There exists a finite $M$ such that $a(n)<M$ for all $n$.” NAME (%N) defines the sequence and OFFSET (%O) starts it at one.",
+    "path": "README.md",
+    "prior_credit": "Amarnath Murthy is credited for OEIS A087371, dated 9 September 2003. Trureturing’s fixed Lean theorem MurthyA087371ExponentRefutation.result refutes the full conjecture.",
+    "revision": "37ef8692a867dd4239e8c39ebcef60d1c5a51707",
+    "sha256": "b1b1bc465dffcbca672eb1afb9141ed27d9cc6e01fa8a9556fb4631f59a89682"
+  },
+  "source_digest": "b1b1bc465dffcbca672eb1afb9141ed27d9cc6e01fa8a9556fb4631f59a89682",
+  "sources": {
+    "README.md": {
+      "sha256": "b1b1bc465dffcbca672eb1afb9141ed27d9cc6e01fa8a9556fb4631f59a89682"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nnoncomputable def murthyA087371LeastExponent (n : ℕ) : ℕ := by\n  classical\n  exact if h : ∃ k : ℕ, 1 ≤ k ∧ Nat.Prime (10 ^ k + 2 * n - 1) ∧\n      10 < 10 ^ k + 2 * n - 1 then Nat.find h else 0\n\ndef wishpool_target_prop : Prop :=\n  ∃ M : ℕ, ∀ n : ℕ, 1 ≤ n → murthyA087371LeastExponent n < M\n",
+    "state": "preparing",
+    "target_digest": "1c05addea7d2c43162af7985eb45fcdd0098b1708ec7bcd4e5f2a9c0b40b10e6"
+  },
+  "target_id": "proposition"
+}

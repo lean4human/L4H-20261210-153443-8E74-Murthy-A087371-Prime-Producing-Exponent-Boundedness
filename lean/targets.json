@@ -24,6 +24,30 @@
           "value": "该猜想询问，首次产生素数的指数是否对所有正奇数偏移量都具有同一个上界。固定的否证表明，每个正整数都可成为某个偏移量首次产生素数的指数。"
         }
       },
+      "review": {
+        "boundary_cases": "The index n = 1 is included. The k = 0 candidate is 2n and cannot be prime above ten. An empty search produces value zero and stays in the scope of the bound.",
+        "correspondence": {
+          "conclusion": "One natural M satisfies a(n) < M at every positive index. The source states this as a conjecture.",
+          "correspondence": "The Lean guard requires 1 ≤ k, primality and the strict threshold. Nat.find selects the least witness, else 0 gives the specified fallback, and the quantifier order and strict inequality match COMMENTS.",
+          "definitions": "For n ≥ 1, a(n) is the least positive natural k with 10^k + 2n − 1 prime and strictly greater than 10, and is 0 if none exists.",
+          "hypotheses": "The index satisfies n ≥ 1. Positivity of k, primality and the threshold are conditions of the search predicate. The conjecture has no global solvability premise.",
+          "reviewer": "site-review-d8lou0r8VD0YoalMKEQq7-ryVeYIUU1OTKo6MVytfTo",
+          "scope": "The target covers the whole A087371 bound. The first-occurrence description is auxiliary. A087372 is a separate conjecture with its own sequence and Lean4Human entry.",
+          "source_statement": "OEIS A087371 revision 7, COMMENTS (%C), second line: “Conjecture: There exists a finite M such that a(n) < M for all n.” NAME (%N) and OFFSET (%O) supply the sequence and index domain."
+        },
+        "dependencies": "The target uses Mathlib’s Nat.Prime and Nat.find. Its proposition has no premise about prime gaps. The later Trureturing theorem that refutes it uses a prime-gap theorem inside its proof.",
+        "domains": "The index, exponent and proposed bound are natural numbers. The source domain is the positive indices, where natural subtraction of one in 10^k + 2n − 1 is exact.",
+        "evidence": {
+          "audit_sha256": "209b47c8126b91b182444c4b63a614d3039f397366963d5e21bf52bc5e5de7c8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "355615a8917a997f2e385e51ea2d03582dfc76e9f7144c5ebb1e49a4a7c29e16"
+        },
+        "nonvacuity": "The index and exponent ranges are unbounded. The source example a(10) = 1 gives a qualifying instance, and the table includes the zero fallback.",
+        "preparer": "site-publication-37ef8692a867dd4239e8c39ebcef60d1c5a51707",
+        "reviewer": "site-review-d8lou0r8VD0YoalMKEQq7-ryVeYIUU1OTKo6MVytfTo",
+        "source_sha256": "b1b1bc465dffcbca672eb1afb9141ed27d9cc6e01fa8a9556fb4631f59a89682",
+        "target_digest": "1c05addea7d2c43162af7985eb45fcdd0098b1708ec7bcd4e5f2a9c0b40b10e6"
+      },
       "source": {
         "authors": [
           "Amarnath Murthy"
@@ -34,7 +58,7 @@
         "revision": "37ef8692a867dd4239e8c39ebcef60d1c5a51707",
         "sha256": "b1b1bc465dffcbca672eb1afb9141ed27d9cc6e01fa8a9556fb4631f59a89682"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1c05addea7d2c43162af7985eb45fcdd0098b1708ec7bcd4e5f2a9c0b40b10e6"
     }
   }
