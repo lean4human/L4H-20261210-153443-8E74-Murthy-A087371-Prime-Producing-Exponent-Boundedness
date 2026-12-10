@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The index n = 1 is included and has offset 1. The value of the total auxiliary definition at n = 0 is outside the bound.",
+      "clause": "positive-index-and-odd-offset",
+      "conclusion": "Each eligible index contributes the inequality a(n) < M to the same global bound.",
+      "definitions": "The n-th positive odd integer is 2n−1. The definition uses this same offset in its natural-number candidate.",
+      "dependencies": "OFFSET (%O) gives 1 as the first index. NAME (%N) identifies the offset as the n-th odd number.",
+      "hypotheses": "The implication has the sole index premise 1 ≤ n. There is no assumption that this index has a successful exponent.",
+      "nonvacuity": "The admissible domain includes 1 and is unbounded. Every positive odd offset occurs in it.",
+      "quantifiers": "The universal quantifier ranges over every natural index n, with the implication admitting exactly n ≥ 1.",
+      "scope_and_credit": "The offset and indexing convention come from Amarnath Murthy’s OEIS A087371, with an entry author date of 9 September 2003.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Because n ≥ 1, natural subtraction of 1 here is exact. The comparison is 10 < candidate and excludes equality.",
+      "clause": "decimal-candidate-and-prime-threshold",
+      "conclusion": "Membership in the search predicate agrees with the prime-producing condition in the OEIS definition.",
+      "definitions": "The expression is ten raised to k plus 2n−1. Both Nat.Prime and the separate inequality test that same number.",
+      "dependencies": "NAME (%N) supplies base ten, the positive odd offset and the strict threshold. The example gives a qualifying candidate.",
+      "hypotheses": "The candidate qualifies when it is prime and strictly greater than ten, in addition to the positive exponent condition.",
+      "nonvacuity": "The source example at n = 10 gives 10¹ + 19 = 29, which passes both checks with k = 1.",
+      "quantifiers": "At each positive n the search examines natural k satisfying 1 ≤ k, with no upper cutoff in the guard.",
+      "scope_and_credit": "These arithmetic conditions belong to Murthy’s A087371. The companion A087372 uses a different candidate and has a separate target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A success at k = 1 is necessarily the minimum since eligibility begins at one. The empty case has its own zero branch.",
+      "clause": "least-positive-success",
+      "conclusion": "When a qualifying exponent exists, a(n) qualifies and every earlier positive exponent fails the defining predicate.",
+      "definitions": "The positive branch of murthyA087371LeastExponent returns the minimum successful exponent in the natural order.",
+      "dependencies": "The word “Smallest” in NAME (%N) is captured by Mathlib’s Nat.find applied to the complete existence guard.",
+      "hypotheses": "The positive branch is taken exactly when the full conjunction holds for some k. Success is decided separately at each index.",
+      "nonvacuity": "The first source table entry is 1, consistent with the prime 11 at n = 1 and k = 1.",
+      "quantifiers": "For a fixed n the existence guard considers all positive natural exponents. Nat.find selects the least witness of that guard.",
+      "scope_and_credit": "The least successful exponent in this clause is Murthy’s A087371 definition with base ten, a positive odd offset and the threshold above ten.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty successful-exponent set still gives a defined natural value, and the strict inequality at that value is retained.",
+      "clause": "empty-search-value",
+      "conclusion": "A positive index with an empty successful-exponent set has value zero and must satisfy the inequality 0 < M.",
+      "definitions": "The value zero denotes an empty successful-exponent set. An existing witness selected by Nat.find is positive.",
+      "dependencies": "NAME (%N) explicitly says “or 0 if no such k exists”. The Lean conditional uses zero in its false branch.",
+      "hypotheses": "Failure of the same existence guard triggers the zero branch. The bound still applies whenever n is positive.",
+      "nonvacuity": "The archived sequence table records a(3) = 0, exhibiting the zero convention alongside positive entries.",
+      "quantifiers": "For each index the else branch applies when no positive k satisfies both arithmetic conditions.",
+      "scope_and_credit": "The totalization is part of Murthy’s sequence definition. The target imposes the bound on zero entries and successful entries alike.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the even candidate is the prime 2 and fails the threshold. For n ≥ 2 the even candidate is composite.",
+      "clause": "zero-exponent-boundary",
+      "conclusion": "Restricting the search to k ≥ 1 leaves every qualifying exponent and the resulting least exponent unchanged.",
+      "definitions": "Substituting k = 0 gives 10⁰ = 1, so the integer expression 1 + 2n − 1 equals 2n on the source domain.",
+      "dependencies": "The justification uses 10⁰ = 1 and the fact that 2 is the only even prime. The threshold is stated in NAME (%N).",
+      "hypotheses": "Here n is positive and success requires a prime strictly greater than ten. Both conditions are used at the boundary.",
+      "nonvacuity": "The boundary observation applies to all positive indices and still permits a qualifying positive exponent, such as k = 1 at n = 1.",
+      "quantifiers": "At every eligible index n ≥ 1 the zero-exponent test fails. The remaining natural exponents are exactly the positive ones.",
+      "scope_and_credit": "This boundary check explains the positive exponent convention for A087371 within Murthy’s exact prime threshold.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The domain includes n = 1. As a(n) is natural, the inequality at that index rules out M = 0.",
+      "clause": "single-strict-uniform-bound",
+      "conclusion": "The target states the source conjecture in the affirmative with strict a(n) < M. Its negation is the direction of the later theorem.",
+      "definitions": "The inequality compares the least-exponent value including its zero branch to M. Any finite real bound allows a larger natural bound.",
+      "dependencies": "The second COMMENTS (%C) line supplies “for all n” and “< M”. NAME and OFFSET specify the object and index domain.",
+      "hypotheses": "There is no cutoff or extra condition on n beyond positivity. A successful exponent need not exist at a given index.",
+      "nonvacuity": "The quantified domain is the whole positive index set, including indices beyond the finite table and indices with value zero.",
+      "quantifiers": "The existential M is chosen before the universal n. The same natural bound must work for all n ≥ 1.",
+      "scope_and_credit": "A087371 revision 7 states Murthy’s conjecture. The separate, fixed Trureturing result refutes precisely this whole assertion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "355615a8917a997f2e385e51ea2d03582dfc76e9f7144c5ebb1e49a4a7c29e16",
+  "repository": "lean4human/L4H-20261210-153443-8E74-Murthy-A087371-Prime-Producing-Exponent-Boundedness",
+  "reviewer_operation": "site-review-d8lou0r8VD0YoalMKEQq7-ryVeYIUU1OTKo6MVytfTo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I matched the full revision 7 OEIS conjecture in COMMENTS together with NAME, OFFSET and the source example to the frozen README and Target.lean. The target keeps the full positive index domain, candidates in base ten with positive odd offsets, the prime threshold strictly above ten, the least successful exponent with the zero fallback, and a strict bound chosen once for all indices. The auxiliary first-occurrence description states no separate conjecture. A087372 has a separate source statement and a dedicated entry.",
+  "source_digest": "b1b1bc465dffcbca672eb1afb9141ed27d9cc6e01fa8a9556fb4631f59a89682",
+  "target_id": "proposition"
+}
