@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-153443-8E74-Murthy-A087371-Prime-Producing-Exponent-Boundedness",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $a(n)$ be the least positive integer $k$ for which $10^k+2n-1$ is prime and strictly greater than $10$. If no such $k$ exists, set $a(n)=0$. \n\nMurthy conjectured that there is a single $M\\in\\mathbb{N}$ such that $a(n)<M$ for every $n\\ge 1$.",
+          "title": "Murthy’s boundedness conjecture for the least prime-producing exponent in OEIS A087371",
+          "value": "The conjecture asks whether one bound on the first prime-producing exponent suffices for all positive odd offsets. The fixed refutation establishes that every positive exponent occurs as a first success for some offset."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，令 $a(n)$ 为使 $10^k+2n-1$ 成为严格大于 $10$ 的素数的最小正整数 $k$。如果不存在这样的 $k$，则令 $a(n)=0$。\n\nMurthy 猜想，存在同一个 $M\\in\\mathbb{N}$，使得对所有 $n\\ge 1$ 都有 $a(n)<M$。",
+          "title": "Murthy 关于 OEIS A087371 首次产生素数的指数有界性猜想",
+          "value": "该猜想询问，首次产生素数的指数是否对所有正奇数偏移量都具有同一个上界。固定的否证表明，每个正整数都可成为某个偏移量首次产生素数的指数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Amarnath Murthy"
+        ],
+        "locator": "OEIS A087371, revision 7, COMMENTS (%C), “There exists a finite $M$ such that $a(n)<M$ for all $n$.” NAME (%N) defines the sequence and OFFSET (%O) starts it at one.",
+        "path": "README.md",
+        "prior_credit": "Amarnath Murthy is credited for OEIS A087371, dated 9 September 2003. Trureturing’s fixed Lean theorem MurthyA087371ExponentRefutation.result refutes the full conjecture.",
+        "revision": "37ef8692a867dd4239e8c39ebcef60d1c5a51707",
+        "sha256": "b1b1bc465dffcbca672eb1afb9141ed27d9cc6e01fa8a9556fb4631f59a89682"
+      },
+      "state": "preparing",
+      "target_digest": "1c05addea7d2c43162af7985eb45fcdd0098b1708ec7bcd4e5f2a9c0b40b10e6"
+    }
+  }
 }
